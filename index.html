@@ -146,7 +146,7 @@
     footer { animation:arrive .8s .8s both }
     .returning form { animation-delay:0s }
     .story > * { animation:inscribe 1.15s cubic-bezier(.2,.6,.22,1) var(--delay,0s) both }
-    .story > #table, .story > #dinner + .lineup, .story > #retry { animation-fill-mode:backwards }
+   .story > #table, .story > .lineup, .story > #retry { animation-fill-mode:backwards }
     @keyframes inscribe {
       from { opacity:0; clip-path:inset(-12% -10% 110%); transform:translateY(-8px); filter:blur(3px) }
       to { opacity:1; clip-path:inset(-12% -10% -15%); transform:none; filter:blur(0) }
