@@ -355,11 +355,10 @@
       <p>Un istante,<br>cerchiamo il tuo invito…</p>
     </div>
   </main>
+  <script src="config.js"></script>
   <script>
-    // Per attivare la lista reale, inserisci URL e chiave pubblicabile Supabase.
-    const PROJECT_URL = "";
-    const PUBLISHABLE_KEY = "";
-    const demo = !PROJECT_URL && !PUBLISHABLE_KEY;
+    const PROJECT_URL = window.CAPODANNO?.url?.trim() || "";
+    const PUBLISHABLE_KEY = window.CAPODANNO?.publishableKey?.trim() || "";
     const byId = id => document.getElementById(id);
     const stage = byId("stage"), film = byId("film"), poster = byId("poster"), paper = byId("paper");
     const openButton = byId("open"), skip = byId("skip"), sheet = byId("scroll");
@@ -467,13 +466,6 @@
       return text.trim().normalize("NFC").replace(/[’‘ʼ]/g,"'").replace(/\s+/gu," ");
     }
     async function lookup(nome, cognome) {
-      if (demo) {
-        const key = (nome+" "+cognome).toLocaleLowerCase("it");
-        if (key === "giulia bianchi") return {esito:"ok", ingresso:"cenone", tavolo:"Venere"};
-        if (key === "sara conti") return {esito:"ok", ingresso:"cenone", tavolo:null};
-        if (key === "luca rossi") return {esito:"ok", ingresso:"dopocena"};
-        return {esito:"assente"};
-      }
       if (!PROJECT_URL.startsWith("https://") || !PUBLISHABLE_KEY.startsWith("sb_publishable_")) throw Error("Configurazione");
       const controller = new AbortController();
       const timeout = setTimeout(() => controller.abort(), 12000);
