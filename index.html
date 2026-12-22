@@ -494,7 +494,7 @@
         : "Ti aspettiamo in pista per ballare insieme fino all’alba.";
       byId("table").hidden = !table;
       result.classList.toggle("has-table", Boolean(table));
-      byId("place").textContent = table;
+      byId("place").textContent = table.split("/").map(prettyName).join("/");
       byId("dinner").hidden = !dinner;
       byId("entry").textContent = dinner ? "31 dicembre · dalle 20:00" : "1° gennaio · dalle 00:30";
       result.hidden = false;
