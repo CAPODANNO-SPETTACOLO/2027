@@ -1,0 +1,248 @@
+<!doctype html>
+<html lang="it">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#07112b">
+  <meta name="robots" content="noindex,nofollow">
+  <meta name="referrer" content="no-referrer">
+  <title>Lista ospiti · Capodanno Spettacolo 2027</title>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600&amp;family=Great+Vibes&amp;display=swap">
+  <style>
+    :root { --blue:#0a1736; --gold:#885716; --cream:#fff2d6; --line:#b88b48 }
+    * { box-sizing:border-box }
+    [hidden] { display:none !important }
+    body { margin:0; color:var(--blue); background:radial-gradient(ellipse at 50% 12%,#1a2e50,#080f25 64%,#04091a);
+      min-height:100vh; min-height:100svh; display:grid; place-items:center;
+      padding:max(26px,env(safe-area-inset-top)) 14px max(26px,env(safe-area-inset-bottom));
+      font:600 19px/1.26 'Cormorant Garamond',Georgia,serif }
+    main { width:min(100%,480px); text-align:center }
+    h1,h2,p { margin:0 }
+    h1 { font:400 clamp(51px,13vw,68px)/1.1 'Great Vibes','Snell Roundhand',cursive; color:var(--cream); padding-right:.18em }
+    .caps,legend,.field>span,.primary { text-transform:uppercase; letter-spacing:.155em; font-weight:700; font-size:13px }
+    header .caps { color:#e7c583; letter-spacing:.32em; margin:4px 0 23px }
+    article { background:#fbefda url("avorio.jpg") 50% 50% / 130% 150%; position:relative; isolation:isolate;
+      padding:32px clamp(24px,7vw,42px); box-shadow:0 12px 45px #0106197d }
+    article::after { content:""; position:absolute; inset:9px; border:1px solid var(--line); outline:1px solid #bc904c;
+      outline-offset:3px; pointer-events:none; z-index:-1 }
+    article>.caps,.field>span,legend { color:var(--gold) }
+    h2 { font-size:clamp(29px,8vw,36px); font-weight:600; line-height:1.15; margin:6px 0 16px }
+    .star { display:flex; justify-content:center; align-items:center; gap:9px; margin:0 auto 18px }
+    .star::before,.star::after { content:""; height:1px; width:17%; background:var(--line) }
+    form { text-align:left }
+    .field { display:block; margin-bottom:15px }
+    input,button { color:inherit; font:inherit; border-radius:0 }
+    input:not([type=radio]) { border:none; border-bottom:1px solid var(--line); display:block; width:100%;
+      background:transparent; min-height:40px; padding:4px 0; font-size:21px }
+    input:focus-visible,button:focus-visible,input:focus-visible + span { outline:2px solid #916122; outline-offset:3px }
+    button,.choice { touch-action:manipulation; cursor:pointer; -webkit-tap-highlight-color:transparent }
+    button { border:0; background:none }
+    fieldset { margin:0 0 14px; padding:0; border:0; min-width:0 }
+    legend { padding:0; margin-bottom:9px }
+    .options { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:9px }
+    .choice { position:relative; text-align:center; font-size:clamp(17px,4.6vw,21px) }
+    .choice input { position:absolute; width:1px; height:1px; opacity:0 }
+    .choice span { display:block; border:1px solid #ac8d5a; padding:11px 1px; line-height:1; transition:background .22s,color .22s }
+    .choice small { display:block; font-size:15px; letter-spacing:.06em; margin-top:6px }
+    .choice :checked + span { background:var(--blue); color:var(--cream); border-color:var(--blue) }
+    .choice :checked + span small { color:#f2d394 }
+    .field em { color:var(--gold); font-weight:600; text-transform:none; letter-spacing:0; font-size:16px }
+    .primary { width:100%; min-height:52px; border:1px solid var(--blue); background:var(--blue); color:var(--cream);
+      outline:1px solid #d5b875; outline-offset:-5px; padding:13px 10px; margin-top:6px; font-size:14px }
+    button:disabled { opacity:.64; cursor:progress }
+    #status:not(:empty) { font-size:18px; margin-top:14px; text-wrap:balance; overflow-wrap:anywhere; color:#853415 }
+    #status.success { color:#1e553d; animation:appear .43s both }
+    #exit { text-decoration:underline; text-underline-offset:5px; font-size:17px; min-height:44px; margin-top:7px }
+    .note { font:600 16px/1.4 'Cormorant Garamond',Georgia,serif; color:var(--gold); margin:0 auto 16px; text-wrap:balance }
+    footer { display:flex; gap:10px; align-items:center; justify-content:center; margin-top:22px; color:var(--cream); font-size:16px; font-style:italic }
+    footer img { height:32px; width:23px }
+    @keyframes appear { from { opacity:0; transform:translateY(-4px) } to { opacity:1; transform:none } }
+    @media (max-height:750px) {
+      body { padding-block:16px }
+      header .caps { margin-bottom:14px }
+      article { padding-block:23px }
+      h1 { font-size:46px }
+      .field { margin-bottom:10px }
+      footer { margin-top:14px }
+    }
+    @media (prefers-reduced-motion:reduce) { * { animation:none !important; transition:none !important } }
+  </style>
+</head>
+<body>
+  <main>
+    <header>
+      <h1>Capodanno</h1>
+      <p class="caps">Spettacolo 2027</p>
+    </header>
+    <article>
+      <p class="caps">Lista degli ospiti</p>
+      <h2 id="title">Accesso riservato</h2>
+      <div class="star" aria-hidden="true">
+        <svg width="26" height="17" viewBox="0 0 34 22" fill="#986926">
+          <path d="M17 0Q18 9 25 11Q18 12 17 22Q16 12 9 11Q16 9 17 0M4 7L7 11 4 15 1 11ZM30 7L33 11 30 15 27 11Z"/>
+        </svg>
+      </div>
+      <form id="login" hidden method="post">
+        <label class="field"><span>Password organizzatori</span>
+          <input type="password" id="password" autocomplete="current-password" autocapitalize="none" spellcheck="false" maxlength="72" enterkeyhint="go" required>
+        </label>
+        <button id="enter" class="primary" type="submit">Accedi</button>
+      </form>
+      <form id="add" autocomplete="off" hidden>
+        <label class="field"><span>Nome</span>
+          <input id="nome" maxlength="80" autocapitalize="words" enterkeyhint="next" spellcheck="false" required>
+        </label>
+        <label class="field"><span>Cognome</span>
+          <input id="cognome" maxlength="80" autocapitalize="words" spellcheck="false" required>
+        </label>
+        <fieldset>
+          <legend>Ingresso</legend>
+          <div class="options">
+            <label class="choice"><input type="radio" name="ingresso" value="cenone" required>
+              <span>Cenone<small>20:00</small></span></label>
+            <label class="choice"><input type="radio" name="ingresso" value="dopocena" required>
+              <span>Dopocena<small>00:30</small></span></label>
+          </div>
+        </fieldset>
+        <label id="seat" class="field" hidden><span>Nome del tavolo <em>· facoltativo</em></span>
+          <input id="tavolo" maxlength="35" placeholder="Es. Venere" autocapitalize="words" disabled>
+        </label>
+        <button class="primary" id="save" type="submit">Aggiungi alla lista</button>
+      </form>
+      <p id="status" role="status" aria-live="polite"></p>
+      <button id="exit" type="button" hidden>Esci</button>
+    </article>
+    <footer><img src="international.svg" alt="">International Ricevimenti · Sala Cristallo</footer>
+  </main>
+  <script src="config.js"></script>
+  <script>
+    const $ = id => document.getElementById(id);
+    const url = window.CAPODANNO?.url?.trim().replace(/\/+$/,"") || "";
+    const key = window.CAPODANNO?.publishableKey?.trim() || "";
+    const login = $("login"), form = $("add"), statusBox = $("status");
+    let session = null;
+    const tidy = value => value.trim().normalize("NFC").replace(/\s+/gu," ");
+
+    function message(text, success=false) {
+      statusBox.classList.toggle("success",success);
+      statusBox.textContent = text;
+    }
+    function updateSeat() {
+      const dinner = form.elements.ingresso.value === "cenone";
+      $("seat").hidden = !dinner;
+      $("tavolo").disabled = !dinner;
+      if (!dinner) $("tavolo").value = "";
+    }
+    function showEditor(active) {
+      login.hidden = active;
+      form.hidden = $("exit").hidden = !active;
+      $("title").textContent = active ? "Aggiungi un ospite" : "Accesso riservato";
+      message("");
+      updateSeat();
+    }
+    async function request(action,data) {
+      const controller = new AbortController();
+      const timer = setTimeout(()=>controller.abort(),15000);
+      try {
+        const response = await fetch(url+"/rest/v1/rpc/"+action,{
+          method:"POST", headers:{apikey:key,"Content-Type":"application/json"},
+          body:JSON.stringify(data), cache:"no-store", signal:controller.signal,
+          credentials:"omit", redirect:"error", referrerPolicy:"no-referrer"
+        });
+        if (!response.ok) throw Object.assign(new Error("Richiesta rifiutata"),{status:response.status});
+        return await response.json();
+      } finally { clearTimeout(timer) }
+    }
+    async function saveGuest(values) {
+      if (!session) throw {status:401};
+      const result = await request("inserisci_ospite_2027",{...values,p_sessione:session});
+      if (result?.esito==="scaduta") throw {status:401};
+      return result;
+    }
+    login.addEventListener("submit",async e=>{
+      e.preventDefault();
+      if ($("enter").disabled) return;
+      $("enter").disabled = true;
+      $("enter").textContent = "Accesso in corso…";
+      message("");
+      try {
+        const data = await request("apri_lista_2027",{p_password:$("password").value.trim()});
+        if (data?.esito==="attendi") { message("Troppi tentativi. Riprova tra un minuto."); return }
+        if (data?.esito==="negato") { message("Password errata. Riprova."); return }
+        if (data?.esito!=="ok" || !data.sessione) throw Error("Accesso non disponibile");
+        session=data.sessione;
+        showEditor(true);
+        $("nome").focus();
+      } catch (e) {
+        message(e.status===429 ? "Troppi tentativi. Attendi qualche minuto."
+          : "Accesso non disponibile. Controlla la connessione e la configurazione della lista.");
+      } finally {
+        $("password").value = "";
+        $("enter").disabled=false;
+        $("enter").textContent="Accedi";
+      }
+    });
+    $("exit").addEventListener("click",()=>{
+      const token=session;
+      session=null;
+      form.reset();
+      login.reset();
+      showEditor(false);
+      if (token) request("chiudi_lista_2027",{p_sessione:token}).catch(()=>{});
+    });
+    window.addEventListener("pageshow",e=>{
+      if (e.persisted && session) $("exit").click();
+    });
+    form.addEventListener("change",e=>{ if (e.target.name==="ingresso") updateSeat() });
+    form.addEventListener("input",()=>message(""));
+    form.addEventListener("submit",async e=>{
+      e.preventDefault();
+      if ($("save").disabled) return;
+      const ingresso=form.elements.ingresso.value;
+      const values = {
+        p_nome:tidy($("nome").value), p_cognome:tidy($("cognome").value),
+        p_ingresso:ingresso, p_tavolo:ingresso==="cenone" ? tidy($("tavolo").value) || null : null
+      };
+      if (!values.p_nome || !values.p_cognome || !ingresso) {
+        message("Inserisci nome e cognome e seleziona l’ingresso."); return;
+      }
+      const fields = [...form.querySelectorAll("input,button"),$("exit")];
+      fields.forEach(el=>el.disabled=true);
+      $("save").textContent="Salvataggio…";
+      message("");
+      try {
+        const result = await saveGuest(values);
+        if (result?.esito==="presente") {
+          message("C’è già un ospite con questo nome e cognome. Nessuna modifica alla lista.");
+        } else if (result?.esito==="dati_non_validi") {
+          message("Controlla i dati inseriti.");
+        } else if (result?.esito==="inserito") {
+          const type = result.ingresso==="cenone" ? "Cenone" : "Dopocena";
+          const seat = result.tavolo ? " · Tavolo " + result.tavolo : "";
+          message("In lista: " + result.nome + " " + result.cognome + " · " + type + seat,true);
+          form.reset();
+        } else throw new Error("Esito mancante");
+      } catch (error) {
+        if (error.status===401 || error.status===403) {
+          session=null;
+          showEditor(false);
+          message("Accesso scaduto o revocato. Accedi di nuovo per continuare.");
+        } else {
+          message("Inserimento non confermato. Riprova con gli stessi dati. I duplicati verranno bloccati.");
+        }
+      } finally {
+        fields.forEach(el=>el.disabled=false);
+        updateSeat();
+        $("save").textContent = "Aggiungi alla lista";
+        statusBox.scrollIntoView({block:"nearest"});
+      }
+    });
+
+    if (/^https:\/\/[a-z0-9-]+\.supabase\.co$/i.test(url) && key.startsWith("sb_publishable_")) {
+      showEditor(false);
+    } else {
+      message("La lista non è ancora collegata. Completa la configurazione di Supabase per accedere.");
+    }
+  </script>
+</body>
+</html>
