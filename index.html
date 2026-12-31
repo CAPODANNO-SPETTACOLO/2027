@@ -162,18 +162,93 @@
     .story:not(.has-table) > #dinner:not([hidden]) + .lineup { --delay:2.28s }
     .story:not(.has-table) > .mem-end { --delay:2.68s }
     .story > .mem-end { animation-fill-mode:backwards }
-#mem-entry { margin:23px auto 0; max-width:342px }
-    #mem-entry .mem-mark { display:flex;align-items:center;justify-content:center;gap:8px;color:var(--gold) }
+    #mem-entry { margin:23px auto 0; max-width:342px }
+    #mem-entry .mem-mark { position:relative;display:flex;align-items:center;justify-content:center;gap:8px;color:var(--gold) }
     #mem-entry .mem-mark:before,#mem-entry .mem-mark:after { content:"";height:1px;width:25%;background:linear-gradient(to right,transparent,#b08441) }
-    #mem-entry .mem-mark:after { transform:scaleX(-1) }
-    #mem-entry svg { margin:0;width:58px }
+    #mem-entry .mem-mark:before { transform-origin:right }
+    #mem-entry .mem-mark:after { transform-origin:left; background:linear-gradient(to left,transparent,#b08441) }
+    #mem-entry svg { margin:0;width:58px;overflow:visible }
     #mem-title { font-size:clamp(29px,9vw,44px);line-height:1.26;margin:11px 0 7px }
     .mem-intro,.mem-private { font-size:clamp(16px,4.4vw,20px);line-height:1.22;text-wrap:balance }
     .mem-private { color:var(--gold);font-style:italic;margin:7px 0 14px }
-    #mem-open { max-width:260px;min-height:47px }
+    #mem-open { position:relative;overflow:hidden;isolation:isolate;max-width:260px;min-height:47px }
     .mem-hours { font-size:16px;margin-top:8px;font-weight:600 }
-    .mem-spark { transform-origin:68px 9px;animation:memShine 3.3s ease-in-out infinite }
-    @keyframes memShine { 0%,65%,100% {opacity:.55;transform:scale(.8)} 76% {opacity:1;transform:scale(1.34)} }
+    /* Un lampo sull'obiettivo, poi un riflesso dorato sul titolo e sul pulsante. */
+    .mem-glint {
+      position:absolute; width:10px; height:15px; background:#ab7529; opacity:0;
+      clip-path:polygon(50% 0,61% 36%,100% 50%,61% 63%,50% 100%,39% 63%,0 50%,39% 36%);
+    }
+    .mem-glint.left { left:calc(25% - 34px) }
+    .mem-glint.right { right:calc(25% - 34px) }
+    .mem-lens { transform-origin:42px 31px }
+    .mem-spark { transform-origin:68px 9px }
+    .mem-light { opacity:0; transform-origin:68px 9px }
+    #mem-open:before {
+      content:""; position:absolute; inset:0; pointer-events:none; transform:translateX(-110%);
+      background:linear-gradient(112deg,transparent 28%,#edcb8624 42%,#fff5ce59 50%,#e0b15d26 57%,transparent 72%);
+    }
+    .lit .mem-mark:before,.lit .mem-mark:after { animation:memLines .72s .21s cubic-bezier(.18,.7,.25,1) backwards }
+    .lit .mem-glint { animation:memGlint 1.05s .55s ease-in-out backwards }
+    .lit .mem-lens { animation:memFocus 6.4s ease-in-out infinite }
+    .lit .mem-light { animation:memLight 6.4s ease-out infinite }
+    .lit .mem-spark { animation:memStar 6.4s ease-in-out infinite }
+    .lit #mem-open:before { animation:memSweep 6.4s 1.22s ease-in-out infinite }
+    @media (prefers-reduced-motion:no-preference) and (forced-colors:none) {
+      @supports ((background-clip:text) or (-webkit-background-clip:text)) {
+        .lit #mem-title {
+          background:linear-gradient(107deg,var(--ink) 37%,#95611c 47%,#bd8a39 50%,#95611c 53%,var(--ink) 63%) 100% 0 / 300% 100%;
+          -webkit-background-clip:text; background-clip:text;
+          animation:memFoil 1.55s .3s ease-in-out;
+        }
+      }
+    }
+    @keyframes memLines { from { transform:scaleX(0) } to { transform:scaleX(1) } }
+    @keyframes memGlint {
+      0%,100% { opacity:0; transform:scale(.15) }
+      38% { opacity:1; transform:scale(1) }
+    }
+    @keyframes memFocus {
+      0%,14%,100% { transform:none }
+      5% { transform:rotate(-26deg) scale(.74) }
+      8% { transform:rotate(8deg) scale(1.09) }
+    }
+    @keyframes memLight {
+      0%,4%,17%,100% { opacity:0; transform:scale(.5) }
+      6.5% { opacity:1; transform:scale(1.05) }
+      15% { opacity:0; transform:scale(1.45) }
+    }
+    @keyframes memStar {
+      0%,16%,100% { transform:scale(1); color:var(--gold) }
+      4% { transform:scale(.7) }
+      7% { transform:scale(1.56); color:#ad7414 }
+    }
+    @keyframes memFoil {
+      from { color:transparent; background-position:100% 0 }
+      to { color:transparent; background-position:0 0 }
+    }
+    @keyframes memSweep { 0% { transform:translateX(-110%) } 21%,100% { transform:translateX(110%) } }
+
+    /* La freccia occupa il bordo del foglio, fuori dalla colonna del testo. */
+    #scroll-cue {
+      position:absolute; z-index:2; right:0; bottom:max(8%,calc(env(safe-area-inset-bottom) + 15px));
+      width:10.8vw; height:58px; display:grid; place-items:center;
+      opacity:0; visibility:hidden; transform:translateY(-5px);
+      transition:opacity .32s,transform .32s,visibility .32s;
+    }
+    #scroll-cue.visible { visibility:visible; transform:none; opacity:1 }
+    #scroll-cue span {
+      display:grid; place-items:center; width:clamp(28px,8.5vw,37px); aspect-ratio:1; border-radius:50%;
+      background:linear-gradient(155deg,#23365d,#081532 75%); color:#f8dfaa;
+      box-shadow:inset 0 0 0 1px #976923,inset 0 0 0 2px #f4d18c,0 2px 6px #633f122e;
+    }
+    #scroll-cue.visible svg { animation:scrollNudge 2.35s ease-in-out infinite }
+    #scroll-cue:active span { transform:scale(.93) }
+    @keyframes scrollNudge {
+      0%,52%,100% { transform:translateY(-1.5px) }
+      21% { transform:translateY(2.5px) }
+      34% { transform:translateY(0) }
+      42% { transform:translateY(1px) }
+    }
 
     #wait {
       position:absolute; inset:0; z-index:5; display:grid;
@@ -276,13 +351,28 @@
             <p>Naviberg, The Pharmacist e Riku</p>
           </div>
           <div class="mem-end">
-<section id="mem-entry" hidden aria-labelledby="mem-title">
+            <section id="mem-entry" hidden aria-labelledby="mem-title">
               <div class="mem-mark" aria-hidden="true">
+                <i class="mem-glint left"></i><i class="mem-glint right"></i>
                 <svg viewBox="0 0 84 54" fill="none" stroke="currentColor" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round">
                   <path d="M17 15h13l4-7h16l4 7h13q4 0 4 4v24q0 4-4 4H17q-4 0-4-4V19q0-4 4-4Z"/>
                   <path d="M18 15v-4h8v4m-13 9h15m28 0h15M13 40h16m26 0h16M39 12h6m14 7h6"/>
-                  <circle cx="42" cy="31" r="13.8"/><circle cx="42" cy="31" r="10.6"/>
-                  <path d="M35 32q0-6 6-7m8 6q0 6-6 7"/>
+                  <circle cx="42" cy="31" r="13.8"/>
+                  <g class="mem-lens">
+                    <circle cx="42" cy="31" r="10.6"/>
+                    <path d="M35 32q0-6 6-7m8 6q0 6-6 7"/>
+                  </g>
+                  <defs>
+                    <radialGradient id="mem-glow">
+                      <stop stop-color="#fff"/>
+                      <stop offset=".38" stop-color="#ffda79" stop-opacity=".78"/>
+                      <stop offset="1" stop-color="#f8bd46" stop-opacity="0"/>
+                    </radialGradient>
+                  </defs>
+                  <g class="mem-light">
+                    <circle cx="68" cy="9" r="27" stroke="none" fill="url(#mem-glow)"/>
+                    <path d="M55-4l4 4m18 18 4 4M68-11v5m15 15h5M48 9h5m15 15v5" stroke="#be8b31"/>
+                  </g>
                   <path class="mem-spark" d="M68 0Q69 9 77 9Q69 10 68 18Q67 10 59 9Q67 8 68 0M79 12L80 15 83 16 80 17 79 20 78 17 75 16 78 15Z" fill="currentColor" stroke="none"/>
                 </svg>
               </div>
@@ -353,6 +443,11 @@
         <button type="button" class="up" id="up">Torna all’invito</button>
       </section>
     </div>
+    <button id="scroll-cue" type="button" aria-controls="scroll" aria-label="Scorri fino a Ricordi di una notte">
+      <span><svg width="16" height="19" viewBox="0 0 16 19" fill="none" aria-hidden="true">
+        <path d="M8 1v15m-6-6 6 6 6-6" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+      </svg></span>
+    </button>
     <div id="wait" role="status" hidden>
       <svg class="clock" viewBox="0 0 200 200" fill="none" stroke="currentColor" aria-hidden="true">
         <defs>
@@ -514,6 +609,54 @@
       } finally { clearTimeout(timeout) }
     }
     const notice = byId("notice"), wait = byId("wait");
+    const memories = byId("mem-entry"), albumButton = byId("mem-open"), cue = byId("scroll-cue");
+    let readyForScroll = false, scrollFrame = 0, cueTimer;
+    function guidePosition() {
+      const height = sheet.clientHeight, edge = sheet.getBoundingClientRect().top;
+      const rect = memories.getBoundingClientRect(), top = rect.top - edge;
+      const toAlbum = !memories.hidden && top > height * .26;
+      const gap = Math.min(height * .19, Math.max(12, (height - rect.height) / 2));
+      const inView = !memories.hidden && (sheet.scrollTop > 1 || !toAlbum) &&
+        rect.bottom > edge && top < height * .60 &&
+        albumButton.getBoundingClientRect().top + 12 < edge + height;
+      return {toAlbum, inView, destination:toAlbum ? sheet.scrollTop + top - gap : sheet.scrollHeight};
+    }
+    function updateGuide() {
+      scrollFrame = 0;
+      if (!readyForScroll || result.hidden || !sheet.clientHeight || !phone.matches) {
+        cue.classList.remove("visible");
+        memories.classList.remove("lit");
+        return;
+      }
+      const {inView,toAlbum} = guidePosition();
+      memories.classList.toggle("lit",inView);
+      const label = toAlbum ? "Scorri fino a Ricordi di una notte" : "Scorri fino agli organizzatori e sponsor";
+      if (cue.getAttribute("aria-label") !== label) cue.setAttribute("aria-label",label);
+      cue.classList.toggle("visible", sheet.scrollHeight - sheet.scrollTop - sheet.clientHeight > 6);
+    }
+    function refreshGuide() {
+      if (readyForScroll && !scrollFrame) scrollFrame = requestAnimationFrame(updateGuide);
+    }
+    function enableGuide() {
+      clearTimeout(cueTimer);
+      readyForScroll = !result.hidden && !sheet.inert;
+      refreshGuide();
+    }
+    memories.parentElement.addEventListener("animationend", e => {
+      if (e.target === memories.parentElement && e.animationName === "inscribe") enableGuide();
+    });
+    sheet.addEventListener("scroll",refreshGuide,{passive:true});
+    window.addEventListener("resize",refreshGuide);
+    if ("ResizeObserver" in window) {
+      const guideSizes = new ResizeObserver(refreshGuide);
+      guideSizes.observe(sheet);
+      guideSizes.observe(sheet.querySelector(".page"));
+    }
+    cue.addEventListener("click",() => {
+      const {toAlbum,destination} = guidePosition();
+      (toAlbum ? albumButton : byId("hostTitle")).focus({preventScroll:true});
+      sheet.scrollTo({top:destination,behavior:reduced.matches ? "auto" : "smooth"});
+    });
     const sleep = ms => new Promise(resolve => setTimeout(resolve, ms));
     function prettyName(name) {
       return name.toLocaleLowerCase("it").replace(/(^|[ '\-])\p{L}/gu, part => part.toLocaleUpperCase("it"));
@@ -580,8 +723,16 @@
       sheet.inert = false;
       submit.disabled = false;
       target.focus({preventScroll:true});
+      if (valid) {
+        if (reduced.matches) enableGuide();
+        else cueTimer = setTimeout(enableGuide,4100);
+      }
     });
     function searchAgain(reset) {
+      clearTimeout(cueTimer);
+      readyForScroll = false;
+      cue.classList.remove("visible");
+      memories.classList.remove("lit");
       window.Ricordi?.clear();
       sheet.classList.add("returning");
       result.hidden = notice.hidden = true;
