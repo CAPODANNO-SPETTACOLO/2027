@@ -110,6 +110,7 @@
         <button class="primary" id="save" type="submit">Aggiungi alla lista</button>
       </form>
       <p id="status" role="status" aria-live="polite"></p>
+      <button id="mem-admin" class="primary" type="button" hidden>Gestisci album</button>
       <button id="exit" type="button" hidden>Esci</button>
     </article>
     <footer><img src="international.svg" alt="">International Ricevimenti · Sala Cristallo</footer>
@@ -135,6 +136,8 @@
     }
     function showEditor(active) {
       login.hidden = active;
+      $("mem-admin").hidden = !active;
+      if(!active) window.Ricordi?.clear();
       form.hidden = $("exit").hidden = !active;
       $("title").textContent = active ? "Aggiungi un ospite" : "Accesso riservato";
       message("");
@@ -182,6 +185,7 @@
         $("enter").textContent="Accedi";
       }
     });
+    $("mem-admin").addEventListener("click",()=>window.Ricordi?.staff(session));
     $("exit").addEventListener("click",()=>{
       const token=session;
       session=null;
@@ -244,5 +248,6 @@
       message("La lista non è ancora collegata. Completa la configurazione di Supabase per accedere.");
     }
   </script>
+  <script src="ricordi.js?v=27-1"></script>
 </body>
 </html>
