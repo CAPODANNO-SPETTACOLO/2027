@@ -160,7 +160,21 @@
     .story > :nth-child(8) { --delay:3.1s }
     .story:not(.has-table) > .lineup { --delay:1.82s }
     .story:not(.has-table) > #dinner:not([hidden]) + .lineup { --delay:2.28s }
-    .story:not(.has-table) > #back { --delay:2.68s }
+    .story:not(.has-table) > .mem-end { --delay:2.68s }
+    .story > .mem-end { animation-fill-mode:backwards }
+#mem-entry { margin:23px auto 0; max-width:342px }
+    #mem-entry .mem-mark { display:flex;align-items:center;justify-content:center;gap:8px;color:var(--gold) }
+    #mem-entry .mem-mark:before,#mem-entry .mem-mark:after { content:"";height:1px;width:25%;background:linear-gradient(to right,transparent,#b08441) }
+    #mem-entry .mem-mark:after { transform:scaleX(-1) }
+    #mem-entry svg { margin:0;width:58px }
+    #mem-title { font-size:clamp(29px,9vw,44px);line-height:1.26;margin:11px 0 7px }
+    .mem-intro,.mem-private { font-size:clamp(16px,4.4vw,20px);line-height:1.22;text-wrap:balance }
+    .mem-private { color:var(--gold);font-style:italic;margin:7px 0 14px }
+    #mem-open { max-width:260px;min-height:47px }
+    .mem-hours { font-size:16px;margin-top:8px;font-weight:600 }
+    .mem-spark { transform-origin:68px 9px;animation:memShine 3.3s ease-in-out infinite }
+    @keyframes memShine { 0%,65%,100% {opacity:.55;transform:scale(.8)} 76% {opacity:1;transform:scale(1.34)} }
+
     #wait {
       position:absolute; inset:0; z-index:5; display:grid;
       grid-template-columns:minmax(0,1fr); align-content:center; justify-items:center;
@@ -261,7 +275,26 @@
             <p class="caps">Clubbing set · 00:30</p>
             <p>Naviberg, The Pharmacist e Riku</p>
           </div>
+          <div class="mem-end">
+<section id="mem-entry" hidden aria-labelledby="mem-title">
+              <div class="mem-mark" aria-hidden="true">
+                <svg viewBox="0 0 84 54" fill="none" stroke="currentColor" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M17 15h13l4-7h16l4 7h13q4 0 4 4v24q0 4-4 4H17q-4 0-4-4V19q0-4 4-4Z"/>
+                  <path d="M18 15v-4h8v4m-13 9h15m28 0h15M13 40h16m26 0h16M39 12h6m14 7h6"/>
+                  <circle cx="42" cy="31" r="13.8"/><circle cx="42" cy="31" r="10.6"/>
+                  <path d="M35 32q0-6 6-7m8 6q0 6-6 7"/>
+                  <path class="mem-spark" d="M68 0Q69 9 77 9Q69 10 68 18Q67 10 59 9Q67 8 68 0M79 12L80 15 83 16 80 17 79 20 78 17 75 16 78 15Z" fill="currentColor" stroke="none"/>
+                </svg>
+              </div>
+              <h2 class="hand" id="mem-title">Ricordi di una notte</h2>
+              <p class="mem-intro">Dal primo brindisi all’ultimo ballo, racconta la serata con i tuoi occhi. Scatta fino a <strong>5 foto</strong> e sfoglia quelle degli altri invitati.</p>
+              <p class="mem-private">Le foto appaiono nell’album senza il tuo nome.</p>
+              <button type="button" id="mem-open" class="caps action">Apri l’album</button>
+              <p class="mem-hours">Scatti dalle 20:00 alle 06:00</p>
+            </section>
+
           <button type="button" id="back">Cerca un altro invito</button>
+          </div>
         </section>
         <section class="panel story notice" id="notice" hidden aria-labelledby="message">
           <svg aria-hidden="true" viewBox="0 0 64 48" fill="none" stroke="currentColor" stroke-width="1.45" stroke-linejoin="round">
@@ -498,6 +531,7 @@
       byId("dinner").hidden = !dinner;
       byId("entry").textContent = dinner ? "31 dicembre · dalle 20:00" : "1° gennaio · dalle 00:30";
       result.hidden = false;
+      window.Ricordi?.guest(first.value,last.value);
       return byId("guest");
     }
     function displayNotice(state) {
@@ -548,6 +582,7 @@
       target.focus({preventScroll:true});
     });
     function searchAgain(reset) {
+      window.Ricordi?.clear();
       sheet.classList.add("returning");
       result.hidden = notice.hidden = true;
       if (reset) form.reset();
@@ -568,5 +603,6 @@
       sheet.scrollTo({top:0,behavior:reduced.matches ? "auto" : "smooth"});
     });
   </script>
+  <script src="ricordi.js?v=27-1"></script>
 </body>
 </html>
