@@ -1,0 +1,82 @@
+/* Ricordi di una notte */
+#ricordi {
+  --night:#0b1838;--foil:#dbba79;--honey:#875619;--ivory:#fff6e3;
+  position:fixed;inset:0;width:100%;height:100%;max-width:none;max-height:none;
+  margin:0;padding:0;border:0;box-sizing:border-box;overflow:auto;overscroll-behavior:contain;
+  background:radial-gradient(ellipse at 50% 24%,#1a3055,#09152f 52%,#050b1b);
+  color:var(--ivory);font:500 18px/1.26 'Cormorant Garamond',Georgia,serif;text-align:center;
+  isolation:isolate;scrollbar-width:none;touch-action:pan-y;
+}
+#ricordi::backdrop {background:#07112b}
+#ricordi[open] {animation:rmIn .42s ease-out}
+#ricordi [hidden] {display:none!important}
+#ricordi :is(div,section,figure,figcaption,button,p,h2,video) {margin:0;box-sizing:border-box}
+#ricordi button {padding:0;min-height:44px;background:transparent;color:inherit;cursor:pointer;touch-action:manipulation;border:0;font:inherit;appearance:none;-webkit-tap-highlight-color:transparent}
+#ricordi button:disabled {opacity:.55;cursor:default}
+#ricordi button:active {transform:scale(.97)}
+#ricordi button:focus-visible {outline:2px solid #e5be76;outline-offset:3px}
+#ricordi svg {display:block;margin:auto}
+#ricordi .rm-page {margin:auto;min-height:100%;position:relative;width:min(100%,520px);padding:max(15px,env(safe-area-inset-top)) 23px max(34px,env(safe-area-inset-bottom))}
+#ricordi .rm-page::before,#ricordi .rm-screen::before {content:"";position:absolute;inset:max(12px,env(safe-area-inset-top)) 12px max(12px,env(safe-area-inset-bottom));border:1px solid #d6b874;outline:1px solid #b69155a1;outline-offset:3px;pointer-events:none}
+#ricordi .rm-nav {display:grid;grid-template-columns:45px 1fr 45px;align-items:center;margin:3px auto 0;color:var(--foil)}
+#ricordi .rm-cap,#ricordi .rm-cta {font:700 12px/1.3 'Cormorant Garamond',Georgia,serif;letter-spacing:.17em;text-transform:uppercase}
+#ricordi .rm-cap {color:var(--foil);padding-left:.17em}
+#ricordi .rm-title {font:400 clamp(34px,10.4vw,50px)/1.24 'Great Vibes','Snell Roundhand',cursive;margin:14px auto 6px}
+#ricordi .rm-rule {display:flex;align-items:center;justify-content:center;gap:12px;color:var(--foil);margin:9px auto 16px}
+#ricordi .rm-rule:before,#ricordi .rm-rule:after {content:"";height:1px;width:20%;background:linear-gradient(to right,transparent,#bc995e)}
+#ricordi .rm-rule:after {transform:scaleX(-1)}
+#ricordi .rm-rule svg {margin:0}
+#ricordi .rm-cta {display:inline-flex;align-items:center;justify-content:center;gap:10px;font-size:13px;
+  min-height:51px;max-width:100%;width:258px;padding:12px;background:var(--ivory);color:var(--night);outline:1px solid #ae7f38;outline-offset:-5px}
+#ricordi .rm-cta svg {margin:0}
+#ricordi .rm-cta:disabled {opacity:.7}
+#ricordi #rm-hours {margin:11px 6px 6px;font-size:17px;font-style:italic;line-height:1.28;text-wrap:balance}
+#ricordi .rm-count {display:flex;gap:8px;align-items:center;justify-content:center;margin:12px auto;color:var(--foil);font-size:16px}
+#ricordi .rm-count i {width:8px;height:8px;border-radius:50%;border:1px solid var(--foil)}
+#ricordi .rm-count i.on {background:var(--foil)}
+#ricordi .rm-count span {margin-left:4px}
+#ricordi .rm-alert {color:#ffd89f;font-size:17px;font-weight:600;line-height:1.25;text-wrap:balance;margin:10px 5px}
+#ricordi .rm-alert:empty {display:none}
+#ricordi #rm-tally {margin:24px auto 0;letter-spacing:.19em;font-size:12px}
+#ricordi .rm-grid {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px 15px;padding:23px 4px 12px}
+#ricordi .rm-shot {display:block;position:relative;width:100%;background:#fffaef;padding:7px 7px 6px;color:var(--night);
+  box-shadow:0 6px 16px #02051294;transform:rotate(var(--tilt));--tilt:-2deg;animation:rmDrop .49s ease-out backwards}
+#ricordi .rm-shot:nth-child(4n+2),#ricordi .rm-shot:nth-child(4n+3) {--tilt:2deg}
+#ricordi .rm-shot:nth-child(even) {top:6px;animation-delay:.11s}
+#ricordi .rm-shot img {display:block;width:100%;aspect-ratio:3/4;background:#ddd5c4;object-fit:cover}
+#ricordi .rm-shot span {display:block;font:600 italic 16px/1.15 'Cormorant Garamond',Georgia,serif;padding:6px 0 1px}
+#ricordi img,#ricordi video {pointer-events:none;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
+#ricordi .rm-pages {margin:13px 0 5px;display:flex;align-items:center;justify-content:space-between;font-size:16px;color:var(--foil)}
+#ricordi .rm-pages button {min-width:72px}
+#ricordi .rm-empty {margin:28px auto;font-size:21px;font-style:italic;text-wrap:balance;max-width:265px}
+#ricordi .rm-note {font-size:15px;line-height:1.28;margin:14px auto 0;max-width:310px;color:#dfd7c7;text-wrap:balance}
+#ricordi .rm-screen {position:relative;min-height:100%;padding:max(25px,env(safe-area-inset-top)) 26px max(25px,env(safe-area-inset-bottom));display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px}
+#ricordi .rm-screen .rm-nav {width:min(100%,420px)}
+#ricordi #rm-video {width:min(100%,49vh,410px);aspect-ratio:3/4;object-fit:cover;background:#040916;display:block}
+#ricordi #rm-video.front {transform:scaleX(-1)}
+#ricordi #rm-live {position:relative}
+#ricordi #rm-live:after {content:"";position:absolute;inset:9px;border:1px solid #fbebc987;pointer-events:none}
+#ricordi .rm-controls {display:flex;align-items:center;justify-content:center;gap:10px;width:min(100%,390px)}
+#ricordi .rm-controls button {min-width:51px}
+#ricordi #rm-snap {width:65px;height:65px;border-radius:50%;background:var(--ivory);border:4px solid var(--night);outline:1.5px solid var(--foil);margin:4px 16px}
+#ricordi #rm-flip {color:var(--foil)}
+#ricordi .rm-result {padding:10px;background:#fff9e9;box-shadow:0 14px 40px #0106199c;width:min(100%,43vh,367px);transform:rotate(-1.6deg);color:var(--night);animation:rmDrop .65s ease-out}
+#ricordi .rm-result img {display:block;aspect-ratio:3/4;object-fit:cover;width:100%;animation:rmDevelop 1.65s ease-out}
+#ricordi .rm-result figcaption {padding-top:10px;font:400 27px/1.1 'Great Vibes','Snell Roundhand',cursive}
+#ricordi .rm-flash {position:fixed;inset:0;background:#fff;pointer-events:none;animation:rmFlash .38s ease-out forwards}
+#ricordi #rm-publish {width:55%;max-width:195px}
+#ricordi #rm-again {width:40%}
+#ricordi .rm-screen .rm-note {margin:0}
+#ricordi .rm-photo {min-height:60svh;width:100%;display:flex;align-items:center;justify-content:center}
+#ricordi #rm-image {display:block;max-height:64svh;max-width:100%;outline:1px solid var(--foil);outline-offset:4px}
+#ricordi .rm-controls .rm-time {flex:1;font-size:19px;color:var(--foil)}
+#ricordi .rm-small {color:var(--foil);font-weight:600;padding:6px 10px;text-decoration:underline;text-underline-offset:4px}
+#ricordi .rm-fallback {max-width:330px;font:500 20px/1.3 'Cormorant Garamond',Georgia,serif;text-wrap:balance}
+#ricordi #rm-remove {color:#ffcca9}
+#ricordi .rm-ghost {min-height:35vh;display:flex;align-items:center;justify-content:center}
+@keyframes rmIn {from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+@keyframes rmDrop {from{opacity:0;transform:translateY(-13px) rotate(3deg)}}
+@keyframes rmDevelop {from{filter:sepia(.9) brightness(2.4);opacity:.28}to{filter:none;opacity:1}}
+@keyframes rmFlash {from{opacity:.9}to{opacity:0}}
+@media (max-width:350px){#ricordi .rm-page {padding-inline:19px}#ricordi .rm-cap {font-size:10px}#ricordi .rm-title {font-size:31px}}
+@media (prefers-reduced-motion:reduce){#ricordi,#ricordi *{transition:none!important;animation:none!important}#ricordi .rm-flash{display:none}}
